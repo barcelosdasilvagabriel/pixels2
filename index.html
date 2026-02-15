@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pixels² | Geek Shop & Dropshipping</title>
+    
+    <link rel="stylesheet" href="css/style.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <nav class="container">
+            <div class="logo">PIXELS<span>²</span></div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#produtos">Loot</a></li>
+            </ul>
+            <div class="cart-icon-container" onclick="toggleCart()">
+                <span class="cart-emoji">🛒</span>
+                <span id="cart-count">0</span>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>UPGRADE YOUR <span class="neon">LIFE</span></h1>
+            <p>Onde cada pixel conta. Equipe seu setup com o melhor do multiverso.</p>
+            <button class="btn-main" onclick="addToCart(1)">ADQUIRIR LUMINÁRIA NEON</button>
+        </div>
+    </section>
+
+    <main class="container" id="produtos">
+        <h2 class="section-title">ITENS EM DESTAQUE</h2>
+        <div class="search-container container">
+    <div class="search-box">
+        <input type="text" id="search-input" placeholder="Buscar no inventário (ex: Katana)..." onkeyup="searchProducts()">
+        <span class="search-icon">🔍</span>
+    </div>
+</div>
+        <div class="categories-nav">
+    <button class="cat-btn active" onclick="filterProducts('all')">TODOS</button>
+    <button class="cat-btn" onclick="filterProducts('setup')">⌨️ SETUP</button>
+    <button class="cat-btn" onclick="filterProducts('anime')">⛩️ ANIME</button>
+    <button class="cat-btn" onclick="filterProducts('hardware')">🖱️ HARDWARE</button>
+</div>
+        <div class="product-grid" id="product-list">
+            <div class="product-card">
+                <div class="product-img-placeholder"></div>
+                <h3>Luminária Holo-Nerd</h3>
+                <p class="price">R$ 129,90</p>
+                <button class="buy-btn" onclick="addToCart(1)">ADICIONAR</button>
+            </div>
+        </div>
+    </main>
+<section id="tracking" class="container">
+    <div class="tracking-box">
+        <h2 class="neon">MONITORAMENTO DE CARGA</h2>
+        <p>Insira o código da sua remessa intergaláctica abaixo:</p>
+        
+        <div class="tracking-input-group">
+            <input type="text" id="tracking-code" placeholder="Ex: PX-99887766">
+            <button class="btn-main" onclick="trackOrder()">INICIAR SCAN</button>
+        </div>
+
+        <div id="tracking-result" class="tracking-status" style="display: none;">
+            <div class="status-line">
+                <span class="status-label">STATUS:</span>
+                <span id="status-text" class="status-value"></span>
+            </div>
+            <div class="progress-bar-container">
+                <div id="progress-fill" class="progress-fill"></div>
+            </div>
+            <p id="status-detail" class="status-detail"></p>
+        </div>
+    </div>
+</section>
+<section id="reviews" class="container">
+    <h2 class="section-title">LOGS DE <span class="neon">FEEDBACK</span></h2>
+    <div class="reviews-grid">
+        <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>"A Luminária Katana mudou o level do meu setup. O brilho neon é absurdo!"</p>
+            <div class="reviewer">
+                <img src="https://i.pravatar.cc/50?u=1" alt="Avatar">
+                <span>@Cyber_Ghost</span>
+            </div>
+        </div>
+
+        <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>"Entrega rápida via drone (brincadeira, mas chegou muito antes do prazo). Recomendo!"</p>
+            <div class="reviewer">
+                <img src="https://i.pravatar.cc/50?u=2" alt="Avatar">
+                <span>@Neon_Samurai</span>
+            </div>
+        </div>
+
+        <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>"O mousepad tem um deslize perfeito. Não é hack, é Pixels²!"</p>
+            <div class="reviewer">
+                <img src="https://i.pravatar.cc/50?u=3" alt="Avatar">
+                <span>@Pixel_Master</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <div id="cart-overlay" onclick="toggleCart()"></div>
+
+    <div id="cart-drawer">
+        <div class="cart-header">
+            <h2>MEU INVENTÁRIO</h2>
+            <button onclick="toggleCart()" class="close-cart">X</button>
+        </div>
+        
+        <div id="cart-items">
+            <p class="empty-msg">Seu inventário está vazio...</p>
+        </div>
+
+        <div class="cart-footer">
+            <div class="total-container">
+                <span>TOTAL:</span>
+                <span id="cart-total">R$ 0,00</span>
+            </div>
+            <button class="checkout-btn">FINALIZAR MISSÃO</button>
+        </div>
+    </div>
+    <div id="checkout-modal">
+    <div class="checkout-container">
+        <button class="close-modal" onclick="toggleCheckout()">×</button>
+        <div class="checkout-grid">
+            <div class="checkout-form">
+                <h2><span class="neon">DADOS DO</span> OPERADOR</h2>
+                <form id="order-form">
+                    <input type="text" placeholder="Nome Completo" required>
+                    <input type="email" placeholder="E-mail para Rastreio" required>
+                    <div class="form-row">
+                        <input type="text" placeholder="CPF" required>
+                        <input type="text" placeholder="WhatsApp" required>
+                    </div>
+                    <h2><span class="neon">COORDENADAS DE</span> ENTREGA</h2>
+                    <input type="text" placeholder="CEP" required>
+                    <input type="text" placeholder="Endereço e Número" required>
+                    <div class="form-row">
+                        <input type="text" placeholder="Cidade" required>
+                        <input type="text" placeholder="Estado" required>
+                    </div>
+                </form>
+            </div>
+            <div class="checkout-summary">
+                <h3>RESUMO DO DROP</h3>
+                <div id="summary-items"></div>
+                <div class="summary-total">
+                    <span>TOTAL:</span>
+                    <span id="summary-total-value">R$ 0,00</span>
+                </div>
+                <button type="submit" form="order-form" class="pay-btn">CONFIRMAR PAGAMENTO</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="product-modal" class="modal-overlay">
+    <div class="product-view-container">
+        <button class="close-modal" onclick="toggleProductModal()">×</button>
+        <div class="product-view-grid">
+            <div id="view-image" class="view-image-box"></div>
+            <div class="product-view-details">
+                <h1 id="view-name" class="neon"></h1>
+                <p id="view-category" class="category-tag"></p>
+                <p id="view-price" class="view-price-text"></p>
+                
+                <div class="view-description">
+                    <h3>DESCRIÇÃO DO ITEM</h3>
+                    <p id="view-desc-text">Carregando especificações da database...</p>
+                </div>
+
+                <div class="view-actions">
+                    <button id="view-add-btn" class="pay-btn">ADICIONAR AO INVENTÁRIO</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+   <footer class="main-footer">
+    <div class="container footer-grid">
+        <div class="footer-col">
+            <div class="logo">PIXELS<span>²</span></div>
+            <p>O loot definitivo para o seu setup. Equipando gamers desde o primeiro pixel.</p>
+            <div class="social-icons">
+                <a href="#">📸</a> <a href="#">🐦</a> <a href="#">📺</a>
+            </div>
+        </div>
+
+        <div class="footer-col">
+            <h4>SISTEMA</h4>
+            <ul>
+                <li><a href="#home">Início</a></li>
+                <li><a href="#produtos">Loja</a></li>
+                <li><a href="#tracking">Rastreio</a></li>
+                <li><a href="#reviews">Logs de Missão</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>SUPORTE</h4>
+            <ul>
+                <li><a href="#">Privacidade</a></li>
+                <li><a href="#">Termos de Uso</a></li>
+                <li><a href="#">Reembolso</a></li>
+                <li><a href="#">FAQ</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>GATEWAY</h4>
+            <div class="payment-icons">
+                <span title="Pix">💠</span>
+                <span title="Cartão de Crédito">💳</span>
+                <span title="Bitcoin">₿</span>
+                <span title="Segurança">🔒</span>
+            </div>
+            <p class="safe-text">Ambiente 100% Criptografado</p>
+        </div>
+    </div>
+    
+    <div class="footer-bottom">
+        <p>&copy; 2026 Pixels² - Desenvolvido para a Elite Gamer</p>
+    </div>
+</footer>
+    <script src="js/script.js"></script>
+</body>
+</html>
